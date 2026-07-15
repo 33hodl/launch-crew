@@ -94,7 +94,7 @@ The suite covers:
 
 ## Deploy to Cloudflare
 
-Requires Node.js 20+ and a Cloudflare account with Workers and Durable Objects enabled.
+Requires Node.js 22+ and a Cloudflare account with Workers and Durable Objects enabled.
 
 ```bash
 npm ci
