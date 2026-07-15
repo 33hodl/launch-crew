@@ -1,0 +1,32 @@
+name: Launch Crew eval gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+      - name: Install Worker toolchain
+        run: npm ci
+      - name: Syntax check
+        run: |
+          python3 -m py_compile app.py telegram_bot.py evals.py
+          npm run check:worker
+      - name: Start local service
+        run: python3 app.py > /tmp/launch-crew.log 2>&1 &
+      - name: Run named regression suite
+        run: |
+          for i in 1 2 3 4 5; do curl -fsS http://127.0.0.1:8787/api/health && break || sleep 1; done
+          python3 evals.py
+      - name: Package Cloudflare Worker
+        run: npm run deploy:dry

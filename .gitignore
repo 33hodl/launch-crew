@@ -1,0 +1,13 @@
+# Secrets and local Hermes state
+.env
+.env.*
+!.env.example
+.hermes/
+__pycache__/
+node_modules/
+.wrangler/
+data/
+/receipts/
+/evidence/
+*.mp3
+*.log

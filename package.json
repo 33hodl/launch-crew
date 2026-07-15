@@ -1,0 +1,16 @@
+{
+  "name": "launch-crew",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Inspectable AI-agency buildathon demo on Cloudflare Workers",
+  "scripts": {
+    "check:worker": "node --check worker.js",
+    "deploy:dry": "wrangler deploy --dry-run"
+  },
+  "devDependencies": {
+    "wrangler": "4.111.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

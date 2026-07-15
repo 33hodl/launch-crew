@@ -1,0 +1,15 @@
+name = "launch-crew-buildathon"
+main = "worker.js"
+compatibility_date = "2026-07-12"
+
+[assets]
+ directory = "./public"
+ binding = "ASSETS"
+
+[[durable_objects.bindings]]
+name = "CREW"
+class_name = "CrewState"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["CrewState"]
