@@ -4,7 +4,7 @@
 
 Give Launch Crew one offer, one audience, and one outcome. A Manager routes work through Researcher, Strategist, Copywriter, and Critic roles, preserves the run, evaluates the output, and returns a week-long campaign packet for human review.
 
-[Try the live demo](https://launch-crew-buildathon.mustafakhalifa.workers.dev) · [Inspect live evidence](https://launch-crew-buildathon.mustafakhalifa.workers.dev/api/evidence) · [Read the architecture](ARCHITECTURE.md)
+[Try the live demo](https://launch-crew-buildathon.hermesstartup.workers.dev) · [Inspect live evidence](https://launch-crew-buildathon.hermesstartup.workers.dev/api/evidence) · [Read the architecture](ARCHITECTURE.md)
 
 ![Launch Crew agent trace](docs/evidence/02-live-agent-trace.png)
 
@@ -132,7 +132,7 @@ Never commit the bot token.
 The public evidence endpoint reports persisted operational counters directly from the Durable Object:
 
 ```bash
-curl -fsS https://launch-crew-buildathon.mustafakhalifa.workers.dev/api/evidence
+curl -fsS https://launch-crew-buildathon.hermesstartup.workers.dev/api/evidence
 ```
 
 The screenshots under [`docs/evidence`](docs/evidence) capture the agent trace, Cloudflare runtime evidence, campaign output, and memory-based follow-up routing from the buildathon submission.
